@@ -1,0 +1,20 @@
+:root{--blue:#174f9b;--muted:#40536c;--line:#dbe3ee}
+header,nav,.story,.stage,.region,footer{background:white;color:var(--navy)}
+header{box-shadow:0 1px 0 var(--line)}
+.logo span,footer .footerInner,#contact{border-color:var(--line)}
+.contact{background:var(--navy);color:white}
+.contact:hover{color:var(--navy)}
+.stage{box-shadow:inset 0 -1px var(--line)}
+.chapters h2 span{color:var(--blue)}
+.chapters p,.region p,.chapNav button,.scrollable .scrollCue{color:var(--muted)}
+.intro .kicker,.region .kicker,.storyLink:hover,.hint:hover,.motion:hover{color:var(--blue)}
+.storyControls,.detail{text-shadow:none}
+.chapNav button:before{background:#ced8e6}
+.chapNav button[aria-pressed=true],.chapNav button:hover{color:var(--navy)}
+.chapNav button[aria-pressed=true] span,.scrollCue svg,.hint svg{color:var(--blue)}
+.motion{border-color:#9aabc0}
+.motion:hover{border-color:currentColor}
+.detail{background:#fffffff2;box-shadow:0 2px 14px #09274812;padding-left:6px}
+.detail:before{left:6px;border-color:#325f9b77}
+.detail svg{background:var(--navy);border-color:var(--navy);color:white}
+.stage button:focus-visible,.stage a:focus-visible{outline-color:var(--blue)}

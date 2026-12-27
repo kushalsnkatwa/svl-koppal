@@ -1,0 +1,63 @@
+.about{gap:20px}
+.freight{--panel:calc(100svh - var(--header));position:relative;height:calc(var(--panel) + 142svh);border-top:1px solid var(--line)}
+.depot{position:sticky;top:var(--header);height:var(--panel);background:white;overflow:hidden}
+.loading{height:100%;display:grid;grid-template-columns:52% 48%;grid-template-rows:auto auto;align-content:center;position:relative;gap:clamp(24px,6svh,72px) 0}
+.dispatch .kicker{color:var(--muted);gap:12px}
+.dispatch .stripes{font-size:20px}
+#reach{display:block;font-size:clamp(42px,4.9vw,78px);line-height:1.07;margin:22px 0 38px}
+.stops{display:flex;align-items:flex-start;max-width:510px}
+.stops button{display:grid;place-items:center;gap:13px;font-size:clamp(13px,1.12vw,18px);font-weight:800;color:#53677e;white-space:nowrap}
+.stops button:before{content:"";width:11px;height:11px;border-radius:50%;background:#d2deeb;box-shadow:0 0 0 5px #f2f6fa;transition:.3s}
+.stops button[aria-current]{color:var(--navy)}
+.stops button.past:before,.stops button[aria-current]:before{background:var(--yellow);box-shadow:0 0 0 5px #fff1c7}
+.stops button[aria-current]:before{box-shadow:0 0 0 5px #fff1c7,0 0 0 7px var(--yellow)}
+.stops i{flex:1;height:2px;background:#dbe4ef;margin:5px -1.25em 0}
+.stops i:last-of-type{margin-right:-2.3em}
+.stops i:before{content:"";display:block;height:100%;background:var(--yellow);transform-origin:left;transform:scaleX(var(--progress,0))}
+.road{position:absolute;right:0;width:48%;height:100%;display:grid;place-items:center;overflow:hidden;mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
+.lines{position:absolute;inset:-100% 7% 0;background:repeating-linear-gradient(#dce5ee 0 29px,transparent 29px 63px) left top/3px 100% no-repeat,repeating-linear-gradient(#dce5ee 0 29px,transparent 29px 63px) right top/3px 100% no-repeat}
+.vehicle{position:relative;height:min(82%,64vw,810px);aspect-ratio:496/1024;background:url(assets/loads.webp) 50% 0/309.67742% 100%;mix-blend-mode:multiply}
+.vehicle img{position:absolute;width:40%;top:19%;left:30%}
+.bed{position:absolute;inset:34.1% 12.9% 5.55%;background:repeating-linear-gradient(90deg,#11161c 0%,#222831 1.6%,#181d23 2%,#14191e 5%);box-shadow:inset 0 0 12px #02060b}
+.goods{position:absolute;inset:0}
+.parcel{position:absolute;background-image:url(assets/cargo.webp);background-repeat:no-repeat;box-shadow:0 2px 4px #0009;transform-origin:center}
+.parcel.can{border-radius:14% 21% 10% 10%}
+.parcel.carton{border-radius:3%}
+.parcel.round{border-radius:50%}
+.manifest{display:flex;align-items:center;justify-content:space-between;max-width:440px;text-align:center;border-top:1px solid var(--line);padding-top:26px}
+.manifest small,.manifest strong{display:block}
+.manifest small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#49627d}
+.manifest strong{font-size:clamp(22px,2vw,32px);letter-spacing:-.045em}
+.manifest button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ced9e4}
+.manifest button:first-child{transform:rotate(180deg)}
+.manifest button:last-child{background:var(--navy);color:white}
+.manifest button:hover{background:var(--yellow);color:var(--navy)}
+@media(max-width:860px) and (orientation:portrait){
+ .loading{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:3.5svh 0;gap:2svh;text-align:center}
+ .dispatch .kicker{justify-content:center;font-size:10px}
+ #reach{font-size:min(7.2vw,4svh);margin:1.4svh 0 3.5svh}
+ .stops,.manifest{width:100%;margin:auto}
+ .stops button{font-size:clamp(11px,3.25vw,16px);gap:10px;min-height:44px}
+ .stops i{margin:6px -.75em 0}
+ .stops i:last-of-type{margin-right:-1.55em}
+ .road{position:relative;width:100%;min-height:0;grid-template-rows:100%}
+ .vehicle{height:min(96%,126vw)}
+ .manifest{padding-top:2svh}
+ .manifest strong{font-size:clamp(18px,5.6vw,26px)}
+}
+@media(orientation:landscape) and (max-height:610px){
+ #reach{font-size:min(4vw,7svh);margin:1svh 0 5svh}
+ .dispatch .kicker{font-size:9px}
+ .loading{gap:2svh}
+ .manifest{padding-top:1svh}
+ .manifest strong{font-size:17px}
+ .stops button{font-size:11px;gap:5px}
+ .stops i{margin-inline:-6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .freight{height:var(--panel)}
+ .stops button:before{transition:none}
+}
+.manifest{grid-column:1}
+@media(min-width:861px) and (orientation:portrait){.vehicle{height:min(78%,74vw)}}
+@media(orientation:landscape) and (max-height:360px){.loading{gap:8px}.manifest{padding-top:3px}.stops button{font-size:10px}}
